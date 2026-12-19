@@ -1,0 +1,108 @@
+import os
+
+import httpx
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from app.database.connection import check_database_connection
+
+load_dotenv()
+
+app = FastAPI(
+    title="SmartDesk AI",
+    description="AI-powered enterprise support system",
+    version="1.0.0"
+)
+
+# Allow our React frontend to access the backend.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
+
+
+@app.get("/")
+def root():
+    return {"message": "Welcome to SmartDesk AI"}
+
+
+@app.get("/api/health")
+def health():
+    return {
+        "status": "success",
+        "message": "FastAPI backend is running"
+    }
+
+
+@app.get("/api/health/db")
+def database_health():
+    try:
+        check_database_connection()
+        return {
+            "status": "success",
+            "message": "MySQL connected successfully"
+        }
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="MySQL connection failed. Check database configuration."
+        )
+
+
+class AIRequest(BaseModel):
+    ticket: str
+
+
+@app.post("/api/ai/analyze")
+async def analyze_ticket(request: AIRequest):
+
+    prompt = f"""
+    You are an enterprise IT support assistant.
+
+    Analyze this support ticket:
+    {request.ticket}
+
+    Return:
+    1. Category
+    2. Priority
+    3. Short summary
+    4. Three troubleshooting suggestions
+    """
+
+    try:
+        async with httpx.AsyncClient(timeout=120.0) as client:
+            response = await client.post(
+                f"{OLLAMA_URL}/api/generate",
+                json={
+                    "model": OLLAMA_MODEL,
+                    "prompt": prompt,
+                    "stream": False
+                }
+            )
+
+        response.raise_for_status()
+        result = response.json()
+
+        return {
+            "status": "success",
+            "analysis": result.get("response", "")
+        }
+
+    except httpx.HTTPError:
+        raise HTTPException(
+            status_code=503,
+            detail="AI service is unavailable. Check Ollama."
+        )
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="An unexpected error occurred while analyzing the ticket."
+        )
