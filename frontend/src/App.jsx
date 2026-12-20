@@ -1,97 +1,62 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
 
-const API_URL = "http://localhost:8000";
+import { Navigate, Route, Routes } from "react-router-dom";
+
+import MainLayout from "./components/layout/MainLayout";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Tickets from "./pages/Tickets";
+import KnowledgeBase from "./pages/KnowledgeBase";
+import AIAssistant from "./pages/AIAssistant";
+import Analytics from "./pages/Analytics";
+import Settings from "./pages/Settings";
+import NotFound from "./pages/NotFound";
+import CreateTicket from "./pages/CreateTicket";
+
+import { useAuth } from "./context/AuthContext";
 
 function App() {
-  const [backend, setBackend] = useState("Checking...");
-  const [database, setDatabase] = useState("Checking...");
-  const [ticket, setTicket] = useState("");
-  const [analysis, setAnalysis] = useState("");
-  const [loading, setLoading] = useState(false);
+  const { isAuthenticated, loading } = useAuth();
 
-  useEffect(() => {
-    axios.get(`${API_URL}/api/health`)
-      .then((response) => {
-        setBackend(response.data.message);
-      })
-      .catch(() => {
-        setBackend("Backend connection failed");
-      });
-
-    axios.get(`${API_URL}/api/health/db`)
-      .then((response) => {
-        setDatabase(response.data.message);
-      })
-      .catch(() => {
-        setDatabase("MySQL connection failed");
-      });
-  }, []);
-
-  const analyzeTicket = async () => {
-    if (!ticket.trim()) return;
-
-    setLoading(true);
-    setAnalysis("");
-
-    try {
-      const response = await axios.post(
-        `${API_URL}/api/ai/analyze`,
-        { ticket }
-      );
-
-      setAnalysis(response.data.analysis);
-    } catch (error) {
-      setAnalysis(
-        error.response?.data?.detail || "AI request failed"
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  if (loading) {
+    return (
+      <div className="auth-loading">
+        <div className="auth-spinner" />
+        <p>Loading SmartDesk AI...</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="container py-5">
-      <h1 className="fw-bold">SmartDesk AI</h1>
+    <Routes>
+      <Route
+        path="/login"
+        element={
+          isAuthenticated
+            ? <Navigate to="/dashboard" replace />
+            : <Login />
+        }
+      />
 
-      <p className="text-secondary">
-        Enterprise AI Support Management System
-      </p>
+      <Route element={<ProtectedRoute />}>
+        <Route element={<MainLayout />}>
+          <Route
+            path="/"
+            element={<Navigate to="/dashboard" replace />}
+          />
 
-      <div className="card p-4 mb-4">
-        <h4>System Status</h4>
-
-        <p>Backend: {backend}</p>
-        <p>Database: {database}</p>
-      </div>
-
-      <div className="card p-4">
-        <h4>AI Ticket Analysis</h4>
-
-        <textarea
-          className="form-control mb-3"
-          rows="4"
-          placeholder="Describe your IT support issue..."
-          value={ticket}
-          onChange={(e) => setTicket(e.target.value)}
-        />
-
-        <button
-          className="btn btn-primary"
-          onClick={analyzeTicket}
-          disabled={loading || !ticket.trim()}
-        >
-          {loading ? "Analyzing..." : "Analyze Ticket"}
-        </button>
-
-        {analysis && (
-          <div className="alert alert-info mt-4">
-            <h5>AI Analysis</h5>
-            <pre className="text-wrap mb-0">{analysis}</pre>
-          </div>
-        )}
-      </div>
-    </div>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/tickets" element={<Tickets />} />
+          <Route path="/knowledge-base" element={<KnowledgeBase />} />
+          <Route path="/ai-assistant" element={<AIAssistant />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="*" element={<NotFound />} />
+          <Route path="/create-ticket" element={<CreateTicket />} />
+        </Route>
+      </Route>
+    </Routes>
   );
 }
 

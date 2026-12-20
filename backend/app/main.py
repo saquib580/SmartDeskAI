@@ -1,3 +1,4 @@
+
 import os
 
 import httpx
@@ -6,9 +7,19 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from app.database.connection import check_database_connection
-
 load_dotenv()
+
+# Register all SQLAlchemy models before loading API routers.
+from app.models.ticket import Ticket
+from app.models.user import User
+from app.models.role import Role
+from app.models.permission import Permission
+from app.models.refresh_token import RefreshToken
+
+from app.database.connection import check_database_connection
+from app.api.auth import router as auth_router
+from app.api.tickets import router as tickets_router
+
 
 app = FastAPI(
     title="SmartDesk AI",
@@ -16,17 +27,28 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Allow our React frontend to access the backend.
+
+# Allow React frontend to access the backend.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        os.getenv("FRONTEND_URL", "http://localhost:5173")
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
+
+OLLAMA_URL = os.getenv(
+    "OLLAMA_URL",
+    "http://127.0.0.1:11434"
+)
+
+OLLAMA_MODEL = os.getenv(
+    "OLLAMA_MODEL",
+    "llama3.2:1b"
+)
 
 
 @app.get("/")
@@ -46,10 +68,12 @@ def health():
 def database_health():
     try:
         check_database_connection()
+
         return {
             "status": "success",
             "message": "MySQL connected successfully"
         }
+
     except Exception:
         raise HTTPException(
             status_code=503,
@@ -101,8 +125,14 @@ async def analyze_ticket(request: AIRequest):
             status_code=503,
             detail="AI service is unavailable. Check Ollama."
         )
+
     except Exception:
         raise HTTPException(
             status_code=500,
             detail="An unexpected error occurred while analyzing the ticket."
         )
+
+
+# Register each router exactly once.
+app.include_router(auth_router)
+app.include_router(tickets_router)
