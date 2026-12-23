@@ -13,6 +13,7 @@ import Analytics from "./pages/Analytics";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 import CreateTicket from "./pages/CreateTicket";
+import UserManagement from "./pages/UserManagement";
 
 import { useAuth } from "./context/AuthContext";
 
@@ -52,6 +53,7 @@ function App() {
           <Route path="/ai-assistant" element={<AIAssistant />} />
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/user-management" element={<UserManagement />} />
           <Route path="*" element={<NotFound />} />
           <Route path="/create-ticket" element={<CreateTicket />} />
         </Route>

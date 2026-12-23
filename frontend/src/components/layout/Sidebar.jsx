@@ -11,6 +11,7 @@ import {
   Settings,
   Sparkles,
   LogOut,
+  Users,
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -39,6 +40,7 @@ function Sidebar() {
     .join("");
 
   const role = user?.roles?.join(", ") || "Employee";
+  const isAdmin = user?.roles?.includes("Admin");
 
   const handleLogout = async () => {
     if (loggingOut) return;
@@ -92,6 +94,18 @@ function Sidebar() {
       <div className="sidebar-section-title management-title">
         MANAGEMENT
       </div>
+
+      {isAdmin && (
+        <NavLink
+          to="/user-management"
+          className={({ isActive }) =>
+            `sidebar-link ${isActive ? "active" : ""}`
+          }
+        >
+          <Users size={18} />
+          <span>User Management</span>
+        </NavLink>
+      )}
 
       <NavLink
         to="/settings"
