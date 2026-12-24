@@ -6,12 +6,13 @@ from app.database.connection import engine
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
-    bind=engine
+    bind=engine,
 )
 
 # Dependency to get a database session for each request.
 def get_db():
     db = SessionLocal()
+
     try:
         yield db
     finally:

@@ -264,33 +264,16 @@ function Dashboard() {
         <TicketOverview tickets={tickets} />
       </section>
 
-      {/* Admin-only system health */}
+      {/* Compact Admin-only System Health */}
       {canViewSystemHealth && (
-        <section className="dashboard-bottom-grid">
-          <div className="dashboard-section-heading">
-            <div>
-              <span className="dashboard-section-eyebrow">
-                INFRASTRUCTURE
-              </span>
-              <h2>System monitoring</h2>
-              <p>
-                Monitor the health of your application services.
-              </p>
-            </div>
-
-            <span className="dashboard-date">
-              {formattedDate}
-            </span>
-          </div>
-
+        <div className="dashboard-system-health-corner">
           <SystemHealth
             backendStatus={backendStatus}
             databaseStatus={databaseStatus}
             aiStatus={aiStatus}
           />
-        </section>
+        </div>
       )}
-
     </div>
   );
 }

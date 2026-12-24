@@ -311,3 +311,254 @@
     padding: 24px 13px 35px;
   }
 }
+
+
+/* =========================================
+   SIDEBAR - USER MANAGEMENT MENU
+========================================= */
+
+.sidebar-section-title {
+  padding: 22px 14px 10px;
+  color: #8993a5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.management-title {
+  padding-top: 25px;
+}
+
+.sidebar-user-management {
+  width: 100%;
+}
+
+.sidebar-menu-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sidebar-menu-toggle span {
+  flex: 1;
+  text-align: left;
+}
+
+.sidebar-menu-toggle.active {
+  background: #edf3ff;
+  color: #315eea;
+  font-weight: 600;
+}
+
+.sidebar-chevron {
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+
+.sidebar-chevron.expanded {
+  transform: rotate(180deg);
+}
+
+/* Submenu */
+
+.sidebar-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 5px 0 5px 22px;
+  padding: 5px 0 5px 13px;
+  border-left: 1px solid #e5e9f0;
+}
+
+.sidebar-submenu-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 37px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  color: #748096;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.sidebar-submenu-link:hover {
+  background: #f5f7fb;
+  color: #315eea;
+}
+
+.sidebar-submenu-link.active {
+  background: #edf3ff;
+  color: #315eea;
+  font-weight: 650;
+}
+
+/* Settings spacing */
+
+.sidebar-settings {
+  margin-top: 18px;
+}
+
+/* AI card */
+
+.sidebar-ai-icon {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #315eea;
+}
+
+.sidebar-ai-card strong {
+  display: block;
+  font-size: 13px;
+}
+
+.sidebar-ai-card p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sidebar-ai-card a {
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* User profile */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-user-info strong,
+.sidebar-user-info small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #7b8496;
+  cursor: pointer;
+}
+
+.sidebar-logout-button:hover {
+  background: #fff0f0;
+  color: #dc4545;
+}
+
+
+/* =========================================
+   SIDEBAR SCROLLABLE LAYOUT
+========================================= */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 260px;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Brand stays at the top */
+
+.brand {
+  flex-shrink: 0;
+}
+
+/* Main navigation area scrolls */
+
+.sidebar-section-title,
+.sidebar-navigation,
+.sidebar-user-management,
+.sidebar-settings {
+  flex-shrink: 0;
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Allow the menu area to scroll */
+
+.sidebar-navigation,
+.sidebar-user-management {
+  overflow: visible;
+}
+
+/* Bottom section stays visible */
+
+.sidebar-bottom {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 12px;
+  background: inherit;
+}
+
+/* If the entire menu is taller than available space,
+   scroll the navigation and management area together. */
+
+.sidebar {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Chrome, Edge and Safari */
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Prevent content from shrinking unexpectedly */
+
+.sidebar .brand,
+.sidebar .sidebar-bottom {
+  flex-shrink: 0;
+}

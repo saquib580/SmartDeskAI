@@ -33,3 +33,15 @@ class UserInDB(UserResponse):
     hashed_password: str
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class AdminUserCreate(UserCreate):
+    role: str
+
+
+class UserRoleUpdate(BaseModel):
+    role: str
+
+
+class UserStatusUpdate(BaseModel):
+    is_active: bool

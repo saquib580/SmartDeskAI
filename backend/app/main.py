@@ -19,6 +19,12 @@ from app.models.refresh_token import RefreshToken
 from app.database.connection import check_database_connection
 from app.api.auth import router as auth_router
 from app.api.tickets import router as tickets_router
+from app.api.users import router as users_router
+from app.models.ai_conversation import AIConversation
+from app.models.ai_message import AIMessage
+from app.api.ai_chat import router as ai_chat_router
+from app.schemas import ai_chat
+
 
 
 app = FastAPI(
@@ -136,3 +142,4 @@ async def analyze_ticket(request: AIRequest):
 # Register each router exactly once.
 app.include_router(auth_router)
 app.include_router(tickets_router)
+app.include_router(ai_chat_router)

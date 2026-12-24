@@ -1711,45 +1711,24 @@
   font-size: 17px;
 }
 
-/* System health */
-
-.dashboard-bottom-grid {
+/* Compact System Health - Admin Only */
+.dashboard-system-health-corner {
   display: flex;
-  flex-direction: column;
-  gap: 0;
+  justify-content: flex-end;
+  margin-top: 12px;
+  margin-bottom: 4px;
 }
 
-.system-panel {
-  padding: 21px;
+.dashboard-system-health-corner > * {
+  width: 220px;
+  max-width: 100%;
+  font-size: 11px;
 }
 
-.system-panel .panel-header {
-  margin-bottom: 13px;
-}
-
-.service-item {
-  padding: 14px 0;
-  border-bottom: 1px solid #f0f1f5;
-}
-
-.service-item:last-child {
-  border-bottom: none;
-}
-
-.service-icon {
-  border-radius: 9px;
-  background: #f2f3ff;
-  color: #635bdb;
-}
-
-.service-details strong {
-  color: #344054;
-  font-size: 12px;
-}
-
-.service-details span {
-  color: #929bad;
-  font-size: 10px;
+@media (max-width: 600px) {
+  .dashboard-system-health-corner {
+    justify-content: flex-end;
+  }
 }
 
 /* Loading and error */
